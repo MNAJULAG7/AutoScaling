@@ -16,6 +16,8 @@ pipeline
             steps
             {
                 sh 'cd OrderController'
+                echo 'entered OrderContoller'
+                sh 'pwd'
                 sh 'mvn clean package -DskipTests'
                 sh 'cd ..'
                 sh 'cd Product-service'
