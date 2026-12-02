@@ -65,6 +65,16 @@ pipeline
             }
         }
 
+        stage('docker') {
+            steps {
+                sh '''
+                    docker compose up
+                    docker images
+                   '''
+           }
+
+        }
+
     }
     post
     {
