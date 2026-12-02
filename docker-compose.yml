@@ -1,0 +1,26 @@
+services:
+  order-service:
+    build: ./OrderController
+    ports:
+      - "8002:8002"
+    networks:
+      - ecr
+
+  product-service:
+    build: ./Product-service
+    ports:
+      - "8001:8001"
+    networks:
+      - ecr
+
+  user-service:
+    build: ./User-service
+    ports:
+      - "8000:8000"
+    networks:
+      - ecr
+
+
+networks:
+  ecr:
+
