@@ -3,14 +3,14 @@ pipeline
     agent any
     stages
     {
-        stage('git checkout')
-        {
-            steps
-            {
-                git branch:'main',
-                    url:'https://github.com/MNAJULAG7/AutoScaling.git'
-            }
-        }
+       
+       stage('Git Clone') {
+           steps {
+               git branch: 'main',
+                   credentialsId: 'github-token',
+                   url: 'https://github.com/MNAJULAG7/AutoScaling.git'
+           }
+       }
         stage('file list')
         {
             steps
@@ -26,24 +26,45 @@ pipeline
             }
         }
 
-        stage('images')
+        stage('package order controller')
         {
             steps
             {
-                sh 'cd OrderController'
-                echo 'entered OrderContoller'
-                sh 'pwd'
-                sh 'ls'
-                sh 'mvn clean package -DskipTests'
-                sh 'cd ..'
-                sh 'cd Product-service'
-                sh 'mvn clean package -DskipTests'
-                sh 'cd ..'
-                sh 'cd User-service'
-                sh 'mvn clean package -DskipTests'
-                sh 'cd ..'
+                dir('OrderController')
+                {
+                    echo 'entered OrderContoller'
+                    sh 'pwd'
+                    sh 'ls'
+                    sh 'mvn clean package -DskipTests'
+                }
+
             }
         }
+
+        stage('package product service')
+        {
+            steps
+            {
+                dir('Product-service')
+                {
+                    sh 'mvn clean package -DskipTests'
+                    sh 'ls'
+                }
+            }
+        }
+
+        stage('package usr service ')
+        {
+            steps
+            {
+                dir('User-service')
+                {
+                     sh 'mvn clean package -DskipTests'
+                     sh 'ls'
+                }
+            }
+        }
+
     }
     post
     {
