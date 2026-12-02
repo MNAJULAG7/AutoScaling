@@ -33,6 +33,7 @@ pipeline
                 sh 'cd OrderController'
                 echo 'entered OrderContoller'
                 sh 'pwd'
+                sh 'ls'
                 sh 'mvn clean package -DskipTests'
                 sh 'cd ..'
                 sh 'cd Product-service'
