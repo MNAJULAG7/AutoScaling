@@ -1,0 +1,41 @@
+pipeline
+{
+    agent any
+    stages
+    {
+        stage('maven version')
+        {
+            steps
+            {
+                sh 'mvn --version'
+            }
+        }
+
+        stage('images')
+        {
+            steps
+            {
+                sh 'cd OrderController'
+                sh 'mvn clean package -DskipTests'
+                sh 'cd ..'
+                sh 'cd Product-service'
+                sh 'mvn clean package -DskipTests'
+                sh 'cd ..'
+                sh 'cd User-service'
+                sh 'mvn clean package -DskipTests'
+                sh 'cd ..'
+            }
+        }
+    }
+    post
+    {
+        success
+        {
+            echo 'sucesffuly excuted'
+        }
+        failure
+        {
+            echo 'something is wrong'
+        }
+    }
+}
