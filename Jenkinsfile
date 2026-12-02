@@ -3,6 +3,14 @@ pipeline
     agent any
     stages
     {
+        stage('git checkout')
+        {
+            steps
+            {
+                git branch:'main',
+                    url:'https://github.com/MNAJULAG7/AutoScaling.git'
+            }
+        }
         stage('maven version')
         {
             steps
