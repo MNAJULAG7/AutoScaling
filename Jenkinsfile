@@ -11,6 +11,13 @@ pipeline
                     url:'https://github.com/MNAJULAG7/AutoScaling.git'
             }
         }
+        stage('file list')
+        {
+            steps
+            {
+                sh 'ls'
+            }
+        }
         stage('maven version')
         {
             steps
