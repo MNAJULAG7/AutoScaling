@@ -68,8 +68,8 @@ pipeline
         stage('docker') {
             steps {
                 sh '''
-                    sudo docker compose up
-                    sudo docker images
+                     docker compose up
+                     docker images
                    '''
            }
 
